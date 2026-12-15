@@ -70,3 +70,4 @@ dados/    vendas_original.csv, relatos.csv, vendas_tratada.csv (+ cruzamento.csv
 analise/  analise.ipynb (executado), requirements.txt, planilha_squad.xlsx
 imagens/  mapa_vendas.png, mapa_relatos.png, grafico_noite_vendas.png
 ```
+.
