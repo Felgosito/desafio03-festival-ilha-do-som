@@ -1,6 +1,6 @@
 # Desafio 03 – O Mistério do Festival Ilha do Som
 
-Análise de Ciência de Dados do prejuízo de ~25% na operação de bares e praça de alimentação do festival Ilha do Som (São Luís, 14 e 15/11/2026).
+Análise de Ciência de Dados do desempenho operacional de bares e praça de alimentação do festival Ilha do Som (São Luís, 14 e 15/11/2026).
 
 ## Squad
 | Integrante | Trilha |
@@ -14,7 +14,9 @@ Análise de Ciência de Dados do prejuízo de ~25% na operação de bares e pra�
 Python (Pandas, Matplotlib e Seaborn). O notebook executado está em [`analise/analise.ipynb`](analise/analise.ipynb); a planilha completa (com fórmulas, Cruzamento, Resumo e mapas) está em [`analise/planilha_squad.xlsx`](analise/planilha_squad.xlsx).
 
 ## Planilha do squad
-_(colar aqui o link da cópia da planilha modelo, com compartilhamento "Qualquer pessoa com o link: Leitor")_
+A [planilha de análise do squad](analise/planilha_squad.xlsx) reúne os cálculos, o cruzamento por setor e faixa horária, o resumo e os mapas. A planilha de coleta do Google Sheets está vinculada no documento de comprovação enviado pela plataforma do desafio.
+
+O notebook lê [`dados/relatos.csv`](dados/relatos.csv), publicado no repositório em 15/12/2026. Em 16/12/2026, a coleta individual no Make gravou os mesmos 49 relatos no Google Sheets. A conferência comparou, campo a campo, ID, autor, data e hora, estrelas, local, categoria e comentário.
 
 ## Como fizemos
 1. **Tratamento das vendas**: remoção de linhas repetidas (134 → 128), padronização de setores (`bar central`, `Bar Principal`, `Praca de Alimentacao`) e de faixas (`20:00-22:00` → `20h - 22h`), `NÃO/SIM` → `Não/Sim`, e conversão de `R$ 710,78` para número. Conferência: 4 setores, 4 faixas, soma **R$ 225.993,47**, **339** transações recusadas.
@@ -39,10 +41,12 @@ Na **Praça de Alimentação, 20h - 22h: 10 relatos de problema** (dos 39). A fa
 | Bar Palco Principal | 3 | 2 | 4 | **Pagamento** |
 | Praça de Alimentação | 3 | 5 | 3 | **Estoque** |
 
-No festival inteiro: Fila 14, Pagamento 13, Estoque 12. A reclamação mais frequente (Fila) **não** é a que mais custou dinheiro.
+No festival inteiro: Fila 14, Pagamento 13, Estoque 12. Fila foi a queixa mais frequente no festival. Na faixa crítica da Praça de Alimentação, a falta de estoque foi a queixa mais frequente e coincidiu com ruptura nos oito intervalos observados.
 
 **3. Onde e quando as reclamações coincidem com queda nas vendas?**
-**Praça de Alimentação, 20h - 22h**: vendas de R$ 33.803 (18h - 20h) para R$ 27.539, **-19%**. Nessa faixa o estoque ficou zerado em **8 de 8** meias-horas, e às 21h, nos dois dias, houve **26 e 25 transações recusadas** (média de 12 por faixa nas outras faixas da praça), com vendas de R$ 789 e R$ 1.276 contra ~R$ 4.246 de média nas outras meias-horas. Os outros quadros mais fortes (Bar Palco Principal 20h - 22h, Bar Lagoa 20h - 22h) tiveram vendas em alta (+67% e +92%) e foram descartados pelo roteiro. O Bar Central 22h - 00h (-34%, 5 relatos) é o segundo candidato, mas com metade dos relatos.
+**Praça de Alimentação, 20h - 22h**: vendas de R$ 33.803,26 (18h - 20h) para R$ 27.538,66, **-18,5%**. Nessa faixa o estoque ficou zerado em **8 de 8** meias-horas, e às 21h, nos dois dias, houve **26 e 25 transações recusadas** (média de 12 por faixa nas outras faixas da praça), com vendas de R$ 789 e R$ 1.276 contra ~R$ 4.246 de média nas outras meias-horas. Os outros quadros mais fortes (Bar Palco Principal 20h - 22h, Bar Lagoa 20h - 22h) tiveram vendas em alta (+67% e +92%) e foram descartados pelo roteiro. O Bar Central 22h - 00h (-34%, 5 relatos) é o segundo candidato, mas com metade dos relatos.
+
+A ruptura de estoque é a hipótese mais sustentada para a queda de vendas nesse ponto. Os dados de venda e feedback não permitem quantificar o prejuízo contábil nem atribuir um valor perdido a cada fator.
 
 ## Resumo (contrato de saída)
 | Campo | Valor |
@@ -50,13 +54,13 @@ No festival inteiro: Fila 14, Pagamento 13, Estoque 12. A reclamação mais freq
 | ponto_critico | Praça de Alimentação, 20h - 22h |
 | principal_motivo | Estoque |
 | qtd_relatos_ponto_critico | 10 |
-| variacao_vendas | -19% |
+| variacao_vendas | -18,5% |
 | recomendacoes | ver abaixo |
 
 ## Recomendações para a diretoria
 1. **Garantir reposição de estoque na Praça de Alimentação entre 20h e 22h:** reposição programada às 19h e às 20h30 dos itens mais vendidos (arroz de cuxá, torta de camarão, peixe frito, caranguejo). O estoque zerou em todas as meias-horas dessa faixa e Estoque é o principal motivo (4 dos 10 relatos).
 2. **Ter contingência de pagamento no horário do show principal (20h - 22h):** maquininhas e rede de reserva, modo offline e confirmação de Pix. Às 21h as recusas chegaram a 26 e 25 por meia hora e as vendas caíram de ~R$ 4.000 para R$ 789 e R$ 1.276.
-3. **Reforçar caixas e atendentes e separar a fila de compra da de retirada:** Fila é a causa mais citada no Bar Central (5 relatos) e a faixa 20h - 22h concentra 22 dos 39 relatos; na Praça, a queda foi de -19% frente à faixa anterior.
+3. **Reforçar caixas e atendentes e separar a fila de compra da de retirada:** Fila é a causa mais citada no Bar Central (5 relatos) e a faixa 20h - 22h concentra 22 dos 39 relatos; na Praça, a queda foi de -18,5% frente à faixa anterior.
 
 ## Bônus
 - Média de estrelas (problemas) mais baixa: Bar Lagoa 22h - 00h (1,0) e Bar Palco Principal 22h - 00h (1,33); 20h - 22h fica entre 1,5 e 1,67.
