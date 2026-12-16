@@ -16,6 +16,8 @@ Python (Pandas, Matplotlib e Seaborn). O notebook executado está em [`analise/a
 ## Planilha do squad
 A [planilha de análise do squad](analise/planilha_squad.xlsx) reúne os cálculos, o cruzamento por setor e faixa horária, o resumo e os mapas. A planilha de coleta do Google Sheets está vinculada no documento de comprovação enviado pela plataforma do desafio.
 
+O notebook lê [`dados/relatos.csv`](dados/relatos.csv), publicado no repositório em 15/12/2026. Em 16/12/2026, a coleta individual no Make gravou os mesmos 49 relatos no Google Sheets. A conferência comparou, campo a campo, ID, autor, data e hora, estrelas, local, categoria e comentário.
+
 ## Como fizemos
 1. **Tratamento das vendas**: remoção de linhas repetidas (134 → 128), padronização de setores (`bar central`, `Bar Principal`, `Praca de Alimentacao`) e de faixas (`20:00-22:00` → `20h - 22h`), `NÃO/SIM` → `Não/Sim`, e conversão de `R$ 710,78` para número. Conferência: 4 setores, 4 faixas, soma **R$ 225.993,47**, **339** transações recusadas.
 2. **Preparação dos relatos**: criação de `faixa_horaria` a partir de `data_hora` e filtro dos relatos de problema (Fila, Estoque, Pagamento) dos 4 pontos de venda: 49 relatos, **39** de problema.
